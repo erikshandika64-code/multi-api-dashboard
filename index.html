@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API Explorer — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Lora:ital,wght@0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HERO HEADER -->
+  <header class="hero">
+    <div class="hero-bg-text">API</div>
+    <div class="hero-content">
+      <div class="badge">PORTFOLIO PROJECT</div>
+      <h1 class="hero-title">API<br><em>Explorer</em></h1>
+      <p class="hero-sub">3 live API integrations — weather, country data, & daily quotes.</p>
+    </div>
+    <div class="scroll-hint">SCROLL DOWN ↓</div>
+  </header>
+
+  <main>
+
+    <!-- ============ SECTION 1: WEATHER API ============ -->
+    <section class="api-section" id="weather-section">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <div>
+          <h2 class="section-title">Weather<br>Forecast</h2>
+          <p class="section-desc">Real-time weather via <strong>Open-Meteo API</strong> — gratis, tanpa API key.</p>
+        </div>
+      </div>
+
+      <div class="card weather-card">
+        <div class="card-inner">
+          <div class="input-group">
+            <input type="text" id="city-input" placeholder="Masukkan nama kota..." autocomplete="off" />
+            <button id="weather-btn" class="btn-primary">CARI</button>
+          </div>
+          <div id="weather-result" class="result-area hidden">
+            <div class="weather-main">
+              <div class="weather-icon-wrap">
+                <span id="weather-icon" class="weather-icon">🌤</span>
+              </div>
+              <div class="weather-info">
+                <div class="weather-city" id="weather-city">—</div>
+                <div class="weather-temp" id="weather-temp">—°C</div>
+                <div class="weather-desc" id="weather-desc">—</div>
+              </div>
+            </div>
+            <div class="weather-stats">
+              <div class="stat">
+                <span class="stat-label">Kelembaban</span>
+                <span class="stat-val" id="weather-humidity">—</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Angin</span>
+                <span class="stat-val" id="weather-wind">—</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Kondisi</span>
+                <span class="stat-val" id="weather-code">—</span>
+              </div>
+            </div>
+          </div>
+          <div id="weather-error" class="error-msg hidden"></div>
+          <div id="weather-loading" class="loading-wrap hidden">
+            <div class="loader"></div><span>Mengambil data...</span>
+          </div>
+        </div>
+        <div class="card-label">OPEN-METEO + GEOCODING</div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 2: COUNTRY API ============ -->
+    <section class="api-section alt" id="country-section">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <div>
+          <h2 class="section-title">Country<br>Database</h2>
+          <p class="section-desc">Data negara lengkap via <strong>REST Countries API</strong>.</p>
+        </div>
+      </div>
+
+      <div class="card country-card">
+        <div class="card-inner">
+          <div class="input-group">
+            <input type="text" id="country-input" placeholder="Nama negara (mis: Japan)..." autocomplete="off" />
+            <button id="country-btn" class="btn-primary">CARI</button>
+          </div>
+          <div id="country-result" class="result-area hidden">
+            <div class="country-header">
+              <span id="country-flag" class="country-flag"></span>
+              <div>
+                <div class="country-name" id="country-name">—</div>
+                <div class="country-official" id="country-official">—</div>
+              </div>
+            </div>
+            <div class="country-grid">
+              <div class="cstat">
+                <span class="cstat-label">Ibu Kota</span>
+                <span class="cstat-val" id="country-capital">—</span>
+              </div>
+              <div class="cstat">
+                <span class="cstat-label">Benua</span>
+                <span class="cstat-val" id="country-continent">—</span>
+              </div>
+              <div class="cstat">
+                <span class="cstat-label">Populasi</span>
+                <span class="cstat-val" id="country-population">—</span>
+              </div>
+              <div class="cstat">
+                <span class="cstat-label">Bahasa</span>
+                <span class="cstat-val" id="country-lang">—</span>
+              </div>
+              <div class="cstat">
+                <span class="cstat-label">Mata Uang</span>
+                <span class="cstat-val" id="country-currency">—</span>
+              </div>
+              <div class="cstat">
+                <span class="cstat-label">Kode Telp</span>
+                <span class="cstat-val" id="country-phone">—</span>
+              </div>
+            </div>
+          </div>
+          <div id="country-error" class="error-msg hidden"></div>
+          <div id="country-loading" class="loading-wrap hidden">
+            <div class="loader"></div><span>Mengambil data...</span>
+          </div>
+        </div>
+        <div class="card-label">REST COUNTRIES API</div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 3: QUOTES API ============ -->
+    <section class="api-section" id="quotes-section">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <div>
+          <h2 class="section-title">Daily<br>Quotes</h2>
+          <p class="section-desc">Kutipan inspiratif dari <strong>Quotable API</strong> — random & by tag.</p>
+        </div>
+      </div>
+
+      <div class="card quotes-card">
+        <div class="card-inner">
+          <div class="input-group">
+            <select id="quote-tag">
+              <option value="">— Semua Kategori —</option>
+              <option value="technology">Technology</option>
+              <option value="success">Success</option>
+              <option value="life">Life</option>
+              <option value="wisdom">Wisdom</option>
+              <option value="motivational">Motivational</option>
+              <option value="famous-quotes">Famous Quotes</option>
+            </select>
+            <button id="quote-btn" class="btn-primary">AMBIL</button>
+          </div>
+          <div id="quote-result" class="result-area hidden">
+            <div class="quote-mark">"</div>
+            <blockquote class="quote-text" id="quote-text">—</blockquote>
+            <div class="quote-footer">
+              <span class="quote-author" id="quote-author">—</span>
+              <span class="quote-tags" id="quote-tags"></span>
+            </div>
+          </div>
+          <div id="quote-error" class="error-msg hidden"></div>
+          <div id="quote-loading" class="loading-wrap hidden">
+            <div class="loader"></div><span>Mengambil kutipan...</span>
+          </div>
+        </div>
+        <div class="card-label">QUOTABLE API</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-line"></div>
+    <div class="footer-content">
+      <div class="footer-brand">API EXPLORER</div>
+      <div class="footer-apis">
+        <span>Open-Meteo</span>
+        <span>REST Countries</span>
+        <span>Quotable</span>
+      </div>
+      <div class="footer-credit">Built with vanilla JS · No API key required</div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
